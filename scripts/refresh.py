@@ -45,25 +45,40 @@ def summarize(results, target, locations, start, stop):
         if trace.get('msm_id')!=target['measurement'] or trace.get('af')!=4 or not isinstance(trace.get('result'),list):
             continue
         seen.add((probe,when))
-        group=groups.setdefault(probe,{'from':probe,'to':target['probe'],'n':0,'reached':0,'us':0,'ca':0,'unmatched':0,'evidence':Counter()})
+        group=groups.setdefault(probe,{'from':probe,'to':target['probe'],'n':0,'reached':0,'us':0,'ca':0,'unmatched':0,'evidence':Counter(),'usExchanges':Counter()})
         group['n']+=1
         hops=trace['result']
         destination=trace.get('dst_addr')
         reached=False
+        destination_hop=None
+        us_hops=set()
         matches=set()
         for hop in hops:
+            ttl=hop.get('hop')
+            numbered=type(ttl) is int and ttl>0
             for reply in hop.get('result',[]):
                 ip=reply.get('from')
                 if ip and ip==destination:
                     reached=True
+                    if numbered and (destination_hop is None or ttl<destination_hop):
+                        destination_hop=ttl
                 elif ip in locations:
-                    matches.add(locations[ip])
+                    country,name=locations[ip]
+                    matches.add((country,name))
+                    if numbered and country=='US':
+                        us_hops.add((ttl,name))
         if reached:
             group['reached']+=1
             for code in ('US','CA'):
                 if any(country==code for country,_ in matches):group[code.lower()]+=1
             if not matches:group['unmatched']+=1
             group['evidence'].update(name for _,name in matches)
+            group['usExchanges'].update(name for country,name in matches if country=='US')
+            example=group.get('example')
+            if destination_hop and us_hops and (not example or when<example['timestamp']):
+                earlier=sorted((ttl,name) for ttl,name in us_hops if ttl<destination_hop)
+                if earlier:
+                    group['example']={'timestamp':when,'destinationHop':destination_hop,'usHops':earlier}
     return list(groups.values())
 
 def main():

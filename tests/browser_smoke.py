@@ -36,15 +36,25 @@ def main():
                 page.wait_for_function("document.querySelector('#finding').textContent.includes('8 had US')")
                 assert 'DE-CIX New York' in page.locator('#evidence').inner_text()
                 assert '2026-11-11' in page.locator('#earlier').inner_text()
+                assert page.locator('.route-card').count() == 2
+                assert page.locator('.route-crossing').count() == 1
+                assert '8 of 8 reached traces matched a US exchange' in page.locator('.route-card').first.inner_text()
+                assert '0 of 8 reached traces matched a US exchange' in page.locator('.route-card').last.inner_text()
+                assert 'Route between anchors remains unlocated' in page.locator('.route-card').last.inner_text()
+                page.locator('#trace-example summary').click()
+                assert 'DE-CIX New York member address' in page.locator('#trace-example ol').inner_text()
+                assert 'probe_ids=6719' in page.locator('#trace-example a').get_attribute('href')
                 with page.expect_download() as out:
                     page.click('#export')
                 assert out.value.suggested_filename.endswith('.csv')
-                page.select_option('#source','7577')
-                page.select_option('#destination','6719')
+                page.click('#reverse')
                 page.wait_for_function("document.querySelector('#finding').textContent.includes('0 had US')")
+                assert page.locator('#direction').input_value() == '7577-6719'
+                assert '8 of 8 reached traces matched a US exchange' in page.locator('.route-card').last.inner_text()
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                for width in (390, 320):
+                    page.set_viewport_size({"width": width, "height": 844})
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), width
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 assert not errors, errors
                 browser.close()
