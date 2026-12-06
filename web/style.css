@@ -37,3 +37,17 @@ header{color:#fafbed;background:var(--ink)}nav,main,.hero{max-width:76rem;margin
 .trace-hops li{font-size:.88rem;background:#e9f1ef;color:var(--ink);padding:.4rem .6rem;border-radius:.3rem}
 @media(max-width:740px){.route-comparison{grid-template-columns:1fr}}
 @media(max-width:380px){main>.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}main>.filters select{font-size:.9rem;padding-inline:.5rem}}
+
+/* Match the header to the border crossing in the route diagram. */
+:root{--ink:#142d4a;--accent:#145379;--line:#b5c8d8;--paper:#fff;background:#edf4f8}
+header nav{align-items:center;padding-block:.45rem;gap:.5rem}
+header nav a:first-child{padding:.75rem 0 .75rem 3.5rem;background:url(favicon.svg) left center/3rem no-repeat}
+header nav a{color:#92e7ed}
+.hero{padding-block:clamp(1rem,2vw,1.6rem)}
+.hero h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.05em;grid-column:1/-1}
+.hero p{font-size:1rem;line-height:1.5;margin-top:.65rem}
+.hero p+p{border-left:3px solid #ff706c;padding-left:1rem}
+.panel{border-radius:.45rem}
+.filters{gap:.65rem}
+@media(min-width:52rem){.hero{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}}
+@media(max-width:36rem){header nav{font-size:.87rem}.filters{grid-template-columns:1fr}.filters label{display:grid;grid-template-columns:6.1rem minmax(0,1fr);align-items:center}.filters select{padding-inline:.35rem;margin:0}.hero p{font-size:.96rem}}
