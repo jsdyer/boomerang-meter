@@ -50,4 +50,4 @@ header nav a{color:#92e7ed}
 .panel{border-radius:.45rem}
 .filters{gap:.65rem}
 @media(min-width:52rem){.hero{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}}
-@media(max-width:36rem){header nav{font-size:.87rem}.filters{grid-template-columns:1fr}.filters label{display:grid;grid-template-columns:6.1rem minmax(0,1fr);align-items:center}.filters select{padding-inline:.35rem;margin:0}.hero p{font-size:.96rem}}
+@media(max-width:36rem){header nav{font-size:.87rem}#main .filters{grid-template-columns:minmax(0,1fr)}.filters label{display:grid;grid-template-columns:6.1rem minmax(0,1fr);align-items:center}.filters select{padding-inline:.35rem;margin:0}.hero p{font-size:.96rem}}

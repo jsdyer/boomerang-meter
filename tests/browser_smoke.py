@@ -55,6 +55,7 @@ def main():
                 for width in (390, 320):
                     page.set_viewport_size({"width": width, "height": 844})
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), width
+                    assert page.locator("#source").bounding_box()["width"] >= 175, width
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 assert not errors, errors
                 browser.close()
