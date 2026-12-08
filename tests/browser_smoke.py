@@ -57,6 +57,9 @@ def main():
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), width
                     assert page.locator("#source").bounding_box()["width"] >= 175, width
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                assert page.locator('#research-history').inner_text() == 'Earlier Canadian routing research'
+                assert page.locator('a[href="https://doi.org/10.2307/j.ctt15nmj3c.5"]').count() == 1
+                assert page.locator('a[href="https://www.cigionline.org/articles/canadian-network-sovereignty/"]').count() == 1
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")

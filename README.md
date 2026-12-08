@@ -18,6 +18,15 @@ On the same date the collector builds an address index from the CAIDA PeeringDB 
 
 A daily workflow adds a sample from two days earlier, validates the source results, runs browser checks and preserves earlier editions. `python scripts/refresh.py --date YYYY-MM-DD` collects a past sample. `node --test tests/*.test.mjs`, `python -m unittest discover -s tests` and `python scripts/build.py` check and build the site offline.
 
+## Earlier Canadian routing research
+
+The [IXmaps research project](https://ixmaps.ca/research.php) studied Canadian-to-Canadian routes via the United States, including privacy and network sovereignty implications. Boomerang Meter is an independent educational project, not a continuation of its dataset.
+
+- Clement, A., and Obar, J. A. (2015). [Canadian Internet “Boomerang” Traffic and Mass NSA Surveillance: Responding to Privacy and Network Sovereignty Challenges](https://doi.org/10.2307/j.ctt15nmj3c.5). In M. Geist (ed.), *Law, Privacy and Surveillance in Canada in the Post-Snowden Era*, University of Ottawa Press, pp. 13–44.
+- Clement, A. (2018). [Canadian Network Sovereignty: A Strategy for Twenty-First-Century National Infrastructure Building](https://www.cigionline.org/articles/canadian-network-sovereignty/). Centre for International Governance Innovation.
+
+IXmaps used crowdsourced traceroutes; this tool uses a fixed Canadian Atlas anchor panel and exchange-interface matching. Do not compare percentages directly as a national time series or infer surveillance, routing motives or economic causes from an exchange match. [IX Ledger](https://coolcode.ca/ix-ledger/) provides complementary historical exchange listings and hypothetical public port prices, not actual routing economics.
+
 ## Archive citation
 
 The CAIDA UCSD PeeringDB Dataset, 2026-10-04 to 2026-11-18 (launch editions). The application updates this date range as it gains samples. [Dataset record](https://www.caida.org/catalog/datasets/peeringdb/) · [Public data agreement](https://www.caida.org/about/legal/aua/caida_pub_aua.html) · [Report a publication using CAIDA data](https://www.caida.org/catalog/datasets/publications/report-publication/).
