@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 212">
+ <title>A boomerang route through a US exchange, illustrated</title>
+ <defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#98c8d0" opacity=".6"/></pattern>
+  <pattern id="windows" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M1 1h3v4H1Z" fill="#f8f9dc"/></pattern>
+  <g id="hub" stroke="#102c43" fill="#fafff4" stroke-width="3"><circle r="10"/><circle r="4" stroke="none" fill="#db4626"/></g>
+  <g id="city">
+   <path fill="#659d9d" d="M-64 0v-13h10v-20h12v11h7v-24h12v27h38v-23h11v13h11v-11h13v27h10V0Z"/>
+   <path d="M-52 0v-19h13v-10h6v-28h14v28h6v29m24 0v-33h7v-16h14v27h10v22" fill="#183e51"/>
+   <path d="M-32-4v-50h12v50m40 0v-40h11v40" fill="url(#windows)"/>
+   <path d="M-69 0H65" stroke="#143449" stroke-width="3"/>
+  </g>
+ </defs>
+ <rect width="540" height="212" fill="#dcf3ef"/>
+ <path fill="#afd9d9" d="M0 55Q42 43 77 22T147 0H0ZM540 0H359q33 21 63 14t51 8q27 19 67 16ZM188 89q28-20 54-12t44 7q17-1 38-12l-12 13-40 9-46-7-22 6Z"/>
+ <path fill="#14354c" d="M0 107h540v105H0Z"/>
+ <path fill="url(#grid)" d="M0 0h540v212H0Z" opacity=".65"/>
+ <path stroke="#44838c" stroke-width="1.5" stroke-dasharray="6 5" d="M0 103H540"/>
+ <use href="#city" x="94" y="78"/><use href="#city" x="446" y="78"/>
+ <path fill="none" stroke="#f8fbe5" stroke-width="11" d="M94 78Q270 239 446 78"/>
+ <path fill="none" stroke="#eb542d" stroke-width="6" d="M94 78Q270 239 446 78"/>
+ <path fill="#eb542d" d="m356 121 28 3-13 24-1-14Z"/>
+ <use href="#hub" x="94" y="78"/><use href="#hub" x="446" y="78"/>
+ <g transform="translate(270 158)" fill="#ffbd67" stroke="#142f42" stroke-width="2">
+  <rect x="-20" y="-14" width="40" height="28" rx="4"/>
+  <path d="M-11-5H10L5-9M11 5H-10L-5 9" fill="none"/>
+ </g>
+ <g font-family="ui-monospace,monospace" font-weight="bold" font-size="17" letter-spacing="2" text-anchor="middle">
+  <text x="270" y="49" fill="#153950">CANADA</text>
+  <text x="270" y="194" letter-spacing="1" fill="#ffda96">US EXCHANGE</text>
+  <text x="59" y="144" fill="#b3e0df">USA</text>
+  <text x="464" y="192" font-size="12" fill="#cde8e8" letter-spacing="1">SCHEMATIC</text>
+ </g>
+</svg>

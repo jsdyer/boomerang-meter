@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -24,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None)
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -44,6 +45,12 @@ def main():
                 page.locator('#trace-example summary').click()
                 assert 'DE-CIX New York member address' in page.locator('#trace-example ol').inner_text()
                 assert 'probe_ids=6719' in page.locator('#trace-example a').get_attribute('href')
+                page.click('#prev')
+                page.wait_for_function("location.search.includes('2026-11-11')")
+                assert page.locator('#source').input_value() == '6719'
+                page.click('#next')
+                page.wait_for_function("location.search.includes('2026-11-18')")
+                assert page.locator('#direction').input_value() == '6719-7577'
                 with page.expect_download() as out:
                     page.click('#export')
                 assert out.value.suggested_filename.endswith('.csv')

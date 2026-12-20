@@ -1,0 +1,91 @@
+/* A two-country route schematic above the archived observations. */
+:root {
+  --ink:#102d42;
+  --accent:#075369;
+  --line:#bfd1d4;
+  --mute:#425e68;
+  background:#f5f7f3;
+  color:var(--ink);
+}
+header {
+  color:var(--ink);
+  background:#dcf3ef;
+  border-bottom:3px solid #14354c;
+}
+header nav {border-color:#a6cdca;padding-block:.2rem}
+header nav a {color:var(--ink)}
+header nav a:first-child {padding-left:2.45rem;background-size:2.05rem}
+.hero {
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  align-items:center;
+  gap:1.6rem;
+  padding-block:1.25rem;
+}
+.hero h1 {font:800 clamp(2rem,4.25vw,3.6rem)/1.04 system-ui,sans-serif;letter-spacing:-.065em}
+.hero p {max-width:54ch;line-height:1.45}
+.schematic {
+  width:100%;
+  aspect-ratio:540/212;
+  background:url("./crossing.svg") center / cover no-repeat;
+  border:1px solid #99c4c1;
+  border-radius:4px;
+  box-shadow:4px 4px #92bcb7;
+}
+.jump {display:inline-block;margin-top:.85rem;font-weight:720;text-underline-offset:.24em}
+#route-title {scroll-margin-block-start:5rem}
+.meta {font-variant-numeric:tabular-nums;margin-bottom:.6rem}
+.filters {display:grid;grid-template-columns:1.08fr 1fr 1fr 1fr;align-items:end;margin-top:.55rem}
+.filters label,.route-controls label {font-size:.9rem;font-weight:700}
+select {font-weight:500}
+.sample {min-width:0}
+.stepper {display:grid;grid-template-columns:2.45rem minmax(0,1fr) 2.45rem;gap:0;margin-top:.32rem}
+.stepper button {font-size:1.65rem;line-height:1;padding:0;min-height:2.85rem}
+.stepper button:first-child {border-radius:4px 0 0 4px}
+.stepper button:last-child {border-radius:0 4px 4px 0}
+.stepper select {border-radius:0;margin:0;font-variant-numeric:tabular-nums;padding-inline:.38rem}
+.stepper button:focus-visible,.stepper select:focus-visible {z-index:1}
+button:enabled:hover {background:#122e43}
+a:focus-visible,button:focus-visible,select:focus-visible {outline:3px solid #a03d17}
+.route-controls label {flex:1 1 24rem}
+.route-controls a {padding:.68rem 1.1rem;background:#d9f0ed;color:#063e55;border-radius:4px}
+.route-controls a:hover,.jump:hover {background:#bce5e0}
+.panel {border-radius:4px}
+.panel h2 {margin-bottom:.8rem}
+.panel[aria-labelledby=route-title] {border-top:4px solid var(--ink)}
+.key,.route-figure figcaption {font-size:.95rem;line-height:1.45;color:var(--mute)}
+.key {margin-top:0}
+.route-card-heading {background:#e5f5f2}
+.route-card-heading strong {font-size:1.55rem;letter-spacing:-.045em}
+.route-positive {color:#a12e15}
+.example {border-left:4px solid #e35732;padding:0 1.1rem;margin:1.25rem 0}
+.example p {max-width:80ch}
+.trust {margin-block:1rem;font-size:.9rem}
+th,.trace-hops li {background:#e5f5f2}
+@media(max-width:69rem){
+  .filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:52rem){
+  .hero {grid-template-columns:auto;gap:1rem;padding-block:1rem}
+  .hero h1 {font-size:clamp(1.83rem,8.9vw,2.8rem)}
+  .hero p {max-width:none;margin-top:.45rem}
+  .jump {margin-top:.5rem}
+  .schematic {max-width:26rem;justify-self:center}
+  .statgrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:36rem){
+  .sample,.filters label {grid-template-columns:6.1rem minmax(0,1fr);display:grid;align-items:center}
+  .sample label {display:block}
+  .stepper {margin:0;grid-template-columns:2.4rem minmax(0,1fr) 2.4rem}
+  .filters select {font-size:1rem}
+  .meta {font-size:.82rem;line-height:1.4;margin-top:.8rem}
+  .route-controls a {text-align:center;width:100%}
+}
+@media(max-width:23.6rem){
+  .sample {display:block}
+  .stepper {margin-top:.2rem}
+  .filters label {grid-template-columns:5.6rem minmax(0,1fr)}
+  .route-card-heading {padding:.65rem}
+  .route-card-heading strong {font-size:1.26rem}
+  #direction {padding-inline:.4rem}
+}

@@ -6,8 +6,16 @@ let state,anchors,observations,visible=[],previousDirection=initial.get('directi
 const key=g=>g.from+'-'+g.to;
 const label=id=>{const a=anchors.get(id);return a.city+' · AS'+a.network};
 async function loadDate(day){if(!observations.has(day))observations.set(day,await data(day));return observations.get(day)}
+function stepDate(delta){
+ const date=get('date'), next=state.dates[state.dates.indexOf(date.value)+delta];
+ if(!next)return;
+ date.value=next;
+ date.dispatchEvent(new Event('change',{bubbles:true}));
+}
 async function render(){
  const version=++sequence,day=get('date').value;
+ get('prev').disabled=day===state.dates[0];
+ get('next').disabled=day===state.dates.at(-1);
  const previous=state.dates[state.dates.indexOf(day)-1];
  await Promise.all([loadDate(day),...(previous?[loadDate(previous)]:[])]);
  if(version!==sequence)return;
@@ -58,6 +66,8 @@ async function start(){state=await data('status');anchors=new Map(state.anchors.
  const kind=initial.get('kind');if([...get('kind').options].some(o=>o.value===kind))get('kind').value=kind;
  get('archive-credit').replaceChildren('The CAIDA UCSD PeeringDB Dataset, '+state.dates[0]+' to '+state.dates.at(-1)+'. ',link('CAIDA dataset record','https://www.caida.org/catalog/datasets/peeringdb/'));
  get('stamp').textContent=fmt(state.count)+' archived trace observations · '+state.dates.length+' sample dates · '+state.anchors.length+' Canadian anchors in the panel · Retrieved '+state.retrieved;
+ get('prev').onclick=()=>stepDate(-1);
+ get('next').onclick=()=>stepDate(1);
  for(const id of controls.slice(0,-1))get(id).onchange=()=>render().catch(failure);get('direction').onchange=detail;
  get('export').onclick=()=>csv('boomerang-'+get('date').value,['UTC date','Source anchor','Destination anchor','Source','Destination','Traces','Reached','US match','Canada match','Neither match'],visible.map(g=>[get('date').value,g.from,g.to,label(g.from),label(g.to),g.n,g.reached,g.us,g.ca,g.unmatched]));await render();
 }start().catch(failure);
