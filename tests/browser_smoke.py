@@ -67,6 +67,25 @@ def main():
                 assert page.locator('#research-history').inner_text() == 'Earlier Canadian routing research'
                 assert page.locator('a[href="https://doi.org/10.2307/j.ctt15nmj3c.5"]').count() == 1
                 assert page.locator('a[href="https://www.cigionline.org/articles/canadian-network-sovereignty/"]').count() == 1
+                for width in (320, 390, 1280):
+                    page.set_viewport_size({"width": width, "height": 844})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?date=2026-12-20&direction=6888-6775#new-york")
+                    page.wait_for_selector("#records tbody tr")
+                    assert page.url.endswith("#new-york")
+                    assert page.locator("#new-york").bounding_box()["y"] < 12
+                    assert "188 of 240" in page.locator(".ny-results").inner_text()
+                    assert "0 of 238" in page.locator(".ny-results").inner_text()
+                    page.click("#new-york summary")
+                    assert page.locator("#new-york tbody tr").count() == 30
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                    assert page.locator("#new-york .scroll").evaluate("e=>e.scrollWidth<=e.clientWidth")
+                    page.screenshot(path=str(screenshots / f"new-york-{width}.png"))
+                    page.click('#new-york a[aria-label="0 of 6 to Toronto, November 26, 2026"]')
+                    page.wait_for_selector("#records tbody tr")
+                    assert page.locator("#date").input_value() == "2026-11-26"
+                    assert page.locator("#direction").input_value() == "6775-6888"
+                    assert "0 of 6" in page.locator(".route-card").first.inner_text()
+                    assert "probe_ids=6775" in page.locator("#sources a").nth(1).get_attribute("href")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")

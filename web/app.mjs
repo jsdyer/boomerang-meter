@@ -1,6 +1,6 @@
-import {get,options,data,fmt,stats,table,barlist,link,csv,initial,share,failure} from './ui.mjs';
+import {get,options,data,fmt,stats,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=ny';
 import {filterGroups,counts,percent} from './model.mjs';
-import {renderRoutes,renderTraceExample} from './route.mjs';
+import {renderRoutes,renderTraceExample} from './route.mjs?v=ny';
 const controls=['date','source','destination','kind','direction'];
 let state,anchors,observations,visible=[],previousDirection=initial.get('direction')||'',sequence=0;
 const key=g=>g.from+'-'+g.to;
@@ -70,4 +70,6 @@ async function start(){state=await data('status');anchors=new Map(state.anchors.
  get('next').onclick=()=>stepDate(1);
  for(const id of controls.slice(0,-1))get(id).onchange=()=>render().catch(failure);get('direction').onchange=detail;
  get('export').onclick=()=>csv('boomerang-'+get('date').value,['UTC date','Source anchor','Destination anchor','Source','Destination','Traces','Reached','US match','Canada match','Neither match'],visible.map(g=>[get('date').value,g.from,g.to,label(g.from),label(g.to),g.n,g.reached,g.us,g.ca,g.unmatched]));await render();
+ // The route comparison and records above the case arrive after the initial anchor jump.
+ if(location.hash==='#new-york')get('new-york').scrollIntoView();
 }start().catch(failure);

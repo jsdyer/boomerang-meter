@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from datetime import date, timedelta
 from html import escape
 import json
 from pathlib import Path
@@ -40,6 +41,36 @@ def metadata(root=ROOT):
     return tool
 
 
+def new_york_sample(data):
+    """Keep the reviewed 30 dates fixed even when another day is backfilled."""
+    west = east = reached_west = reached_east = 0
+    rows = []
+    for offset in range(32):
+        day = date(2026, 11, 19) + timedelta(days=offset)
+        if day in (date(2026, 11, 29), date(2026, 12, 14)):
+            continue
+        edition = json.loads((data / f"{day}.json").read_text(encoding="utf-8"))
+        pair = {(g["from"], g["to"]): g for g in edition["groups"]}
+        outbound, inbound = pair[6888, 6775], pair[6775, 6888]
+        matched = outbound["evidence"].get("DE-CIX New York", 0)
+        west += matched
+        east += inbound["us"]
+        reached_west += outbound["reached"]
+        reached_east += inbound["reached"]
+        row = f'<tr><th scope="row">{day:%b %d}</th>'
+        for group, n, destination in ((outbound, matched, "Vancouver"), (inbound, inbound["us"], "Toronto")):
+            direction = f"{group['from']}-{group['to']}"
+            label = f"{n} of {group['reached']}"
+            row += (f'<td><a href="?date={day}&amp;direction={direction}#route-title" '
+                    f'aria-label="{label} to {destination}, {day:%B %d, %Y}">{label}</a></td>')
+        rows.append(row + "</tr>")
+    return {
+        "NY_WEST": f"{west} of {reached_west} ({west / reached_west:.1%})",
+        "NY_EAST": f"{east} of {reached_east} ({east / reached_east:.1%})",
+        "NY_SAMPLE": "\n".join(rows),
+    }
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -58,6 +89,8 @@ def build(root=ROOT):
             if placeholder not in page:
                 raise ValueError(f"Missing template placeholder: {placeholder}")
             page = page.replace(placeholder, escape(tool[key], quote=True))
+        for token, value in new_york_sample(stage / "data").items():
+            page = page.replace("{{" + token + "}}", value)
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")

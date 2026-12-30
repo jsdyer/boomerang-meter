@@ -34,6 +34,25 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_new_york_evidence_uses_only_the_original_pair_and_dates(self):
+        data = self.root / "web/data"
+        shutil.copyfile(data / "2026-11-28.json", data / "2026-11-29.json")
+        build(self.root)
+        page = (self.root / "dist/index.html").read_text()
+        self.assertIn("188 of 240 (78.3%)", page)
+        self.assertIn("0 of 238 (0.0%)", page)
+        self.assertNotIn("date=2026-11-29", page)
+        self.assertNotIn("date=2026-12-14", page)
+        self.assertIn("date=2026-11-26&amp;direction=6775-6888#route-title", page)
+        self.assertIn("6 to Toronto, November 26, 2026", page)
+        self.assertIn("https://www.de-cix.net/en/locations/new-york/", page)
+        self.assertIn("https://www.de-cix.net/en/north-america", page)
+        for date, expected in (("2026-11-18", {"TorIX": 8}), ("2026-11-19", {"DE-CIX New York": 6})):
+            groups = json.loads((data / f"{date}.json").read_text())["groups"]
+            trace = next(g for g in groups if (g["from"],g["to"]) == (6888,6775))
+            self.assertEqual(trace["reached"], 8)
+            self.assertEqual(trace["evidence"], expected)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

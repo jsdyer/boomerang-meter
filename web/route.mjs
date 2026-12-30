@@ -1,4 +1,4 @@
-import {fmt, get, link, node} from './ui.mjs';
+import {fmt, get, link, node} from './ui.mjs?v=ny';
 import {percent, usExchanges} from './model.mjs';
 
 function endpoint(title, anchor) {

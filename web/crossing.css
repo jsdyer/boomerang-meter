@@ -89,3 +89,24 @@ th,.trace-hops li {background:#e5f5f2}
   .route-card-heading strong {font-size:1.26rem}
   #direction {padding-inline:.4rem}
 }
+
+#new-york {border-top:4px solid var(--ink)}
+#new-york p {max-width:80ch}
+#new-york .key {margin-top:.65rem}
+.ny-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.6rem}
+.ny-results p {margin:0;padding:.7rem 1rem;background:#edf4f8;border-left:4px solid var(--accent)}
+.ny-results strong {display:block;font-size:clamp(1.3rem,3vw,1.9rem);font-variant-numeric:tabular-nums}
+.ny-results p:first-child {background:#fff2eb;border-color:#ba4625}
+#new-york summary {font-weight:650;color:var(--accent);padding:.6rem 0}
+#new-york table {table-layout:fixed}
+#new-york th:first-child {width:5.2rem}
+#new-york th {overflow-wrap:anywhere}
+#new-york tbody th {position:static;background:transparent}
+#new-york td {padding:0}
+#new-york td a {display:block;padding:.65rem .6rem}
+#new-york td a:hover {background:#e5f5f2}
+#new-york td a:focus-visible {outline-offset:-3px}
+@media(max-width:28rem){
+  #new-york th:first-child {width:3.9rem}
+  #new-york th,#new-york td a {padding-inline:.2rem;font-size:.85rem}
+}
